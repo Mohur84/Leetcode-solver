@@ -1,18 +1,14 @@
 class Solution:
     def getHappyString(self, n: int, k: int) -> str:
-        result=[]
-        path=[]
-        def backtrack():
-            if len(path)==n:
-                result.append("".join(path))
-                return
-            for ch in "abc":
-                if path and path[-1]==ch:
-                    continue
-                path.append(ch)
-                backtrack()
-                path.pop()
-        backtrack()
-        if len(result)<k:
-            return ""
-        return result[k-1]
+        if k > 3 * (1 << (n - 1)): return ''
+        answer, previous = [], ''
+        for position in range(n):
+            block = 1 << (n - position - 1)
+            for char in 'abc':
+                if char == previous: continue
+                if k > block: k -= block
+                else:
+                    answer.append(char)
+                    previous = char
+                    break
+        return ''.join(answer)
