@@ -1,5 +1,5 @@
 class Solution:
-    def maxNumOfSubstrings(self, s):
+    def maxNumOfSubstrings(self, s: str) -> List[str]:
         first = [len(s)] * 26
         last = [-1] * 26
         for i, ch in enumerate(s):
@@ -7,27 +7,25 @@ class Solution:
             first[idx] = min(first[idx], i)
             last[idx] = i
         intervals = []
-        for c in range(26):
-            if last[c] == -1:
+        for i in range(26):
+            if last[i] == -1:
                 continue
-            l, r = first[c], last[c]
-            i = l
-            valid = True
-            while i <= r:
-                idx = ord(s[i]) - ord('a')
-                if first[idx] < l:
-                    valid = False
+            left, right = first[i], last[i]
+            j = left
+            while j <= right:
+                idx = ord(s[j]) - ord('a')
+                if first[idx] < left:
+                    right = -1
                     break
-                r = max(r, last[idx])
-                i += 1
-            if valid:
-                intervals.append((l, r))
+                right = max(right, last[idx])
+                j += 1
+            if right != -1:
+                intervals.append((left, right))
         intervals.sort(key=lambda x: x[1])
-        ans = []
+        result = []
         end = -1
-
-        for l, r in intervals:
-            if l > end:
-                ans.append(s[l:r + 1])
-                end = r
-        return ans
+        for left, right in intervals:
+            if left > end:
+                result.append(s[left:right + 1])
+                end = right
+        return result
