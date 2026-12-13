@@ -8,7 +8,6 @@ class Solution:
         for i in range(len(inventory) - 1):
             if inventory[i] > inventory[i + 1]:
                 count = (inventory[i] - inventory[i + 1]) * colors
-
                 if orders >= count:
                     profit += colors * (
                         inventory[i] * (inventory[i] + 1)
