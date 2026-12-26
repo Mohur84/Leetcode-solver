@@ -2,8 +2,6 @@ class TrieNode:
     def __init__(self):
         self.children = [None, None]
         self.count = 0
-
-
 class Solution:
     def maxGeneticDifference(self, parents: List[int], queries: List[List[int]]) -> List[int]:
         n = len(parents)
